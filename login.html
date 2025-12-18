@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login / Sign Up - DocMind AI</title>
+
+    <!-- Google Fonts (same as main page) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-dark: #3a56d4;
+        --secondary: #7209b7;
+        --accent: #f72585;
+        --text: #1e293b;
+        --text-light: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --border: #e2e8f0;
+        --success: #10b981;
+        --radius: 12px;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #f0f4ff 0%, #f8f4ff 100%);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+
+      .auth-container {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        width: 100%;
+        max-width: 420px;
+        border: 1px solid var(--border);
+      }
+
+      .auth-header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+
+      .auth-header h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .auth-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+      }
+
+      .tabs {
+        display: flex;
+        background: #f1f5f9;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 1rem;
+        text-align: center;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--text-light);
+      }
+
+      .tab.active {
+        background: var(--white);
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+      }
+
+      .form-container {
+        padding: 2.5rem 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        background: var(--bg);
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+      }
+
+      .password-wrapper {
+        position: relative;
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: var(--text-light);
+        font-size: 1.1rem;
+      }
+
+      .options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        font-size: 0.925rem;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-light);
+      }
+
+      .remember-me input {
+        accent-color: var(--primary);
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 0.875rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .divider {
+        text-align: center;
+        margin: 1.5rem 0;
+        color: var(--text-light);
+        position: relative;
+      }
+
+      .divider::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .divider span {
+        background: var(--white);
+        padding: 0 1rem;
+      }
+
+      .social-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .social-btn:hover {
+        border-color: var(--primary);
+        background: rgba(67, 97, 238, 0.05);
+      }
+
+      .footer-text {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--text-light);
+        font-size: 0.925rem;
+      }
+
+      .footer-text a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-text a:hover {
+        text-decoration: underline;
+      }
+
+      /* Skip Option - छोटा और subtle */
+      .skip-link {
+        display: block;
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: var(--text-light);
+      }
+
+      .skip-link a {
+        color: var(--text-light);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .skip-link a:hover {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .auth-container {
+          margin: 1rem;
+        }
+        .form-container {
+          padding: 2rem 1.5rem;
+        }
+        .auth-header h1 {
+          font-size: 1.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-container">
+      <!-- Header -->
+      <div class="auth-header">
+        <h1>DocMind AI</h1>
+        <p>Intelligent Document Summarization</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab active" data-form="login">Sign In</div>
+        <div class="tab" data-form="signup">Sign Up</div>
+      </div>
+
+      <!-- Forms -->
+      <div class="form-container">
+        <!-- Login Form -->
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email or Username</label>
+            <input type="text" id="login-email" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="login-password" required />
+              <i
+                class="fas fa-eye toggle-password"
+                onclick="togglePass('login-password')"
+              ></i>
+            </div>
+          </div>
+
+          <div class="options">
+            <label class="remember-me">
+              <input type="checkbox" id="remember-me" />
+              Remember me
+            </label>
+            <a href="#" style="color: var(--primary); font-size: 0.9rem"
+              >Forgot password?</a
+            >
+          </div>
+
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" style="display: none">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="signup-password" required />
+              <i
+                class="fas fa-eye toggle-password"
+                onclick="togglePass('signup-password')"
+              ></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+
+        <div class="divider"><span>OR</span></div>
+
+        <button class="social-btn">
+          <i class="fab fa-google"></i> Continue with Google
+        </button>
+
+        <div class="footer-text" id="footer-login">
+          Don't have an account?
+          <a href="#" class="switch-tab" data-form="signup">Sign Up</a>
+        </div>
+        <div class="footer-text" id="footer-signup" style="display: none">
+          Already have an account?
+          <a href="#" class="switch-tab" data-form="login">Sign In</a>
+        </div>
+
+        <!-- Skip Option -->
+        <div class="skip-link">
+          <a href="index2.html">Skip for now →</a>
+          <!-- यहाँ अपना main page URL डालें -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Tab switching
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          const form = tab.dataset.form;
+          document.getElementById("login-form").style.display =
+            form === "login" ? "block" : "none";
+          document.getElementById("signup-form").style.display =
+            form === "signup" ? "block" : "none";
+
+          document.getElementById("footer-login").style.display =
+            form === "login" ? "block" : "none";
+          document.getElementById("footer-signup").style.display =
+            form === "signup" ? "block" : "none";
+        });
+      });
+
+      document.querySelectorAll(".switch-tab").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const form = link.dataset.form;
+          document.querySelector(`.tab[data-form="${form}"]`).click();
+        });
+      });
+
+      // Password toggle
+      function togglePass(id) {
+        const field = document.getElementById(id);
+        const icon = field.parentElement.querySelector(".toggle-password");
+        if (field.type === "password") {
+          field.type = "text";
+          icon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+          field.type = "password";
+          icon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+      }
+
+      // Remember me - localStorage
+      window.addEventListener("load", () => {
+        if (localStorage.getItem("rememberedEmail")) {
+          document.getElementById("login-email").value =
+            localStorage.getItem("rememberedEmail");
+          document.getElementById("remember-me").checked = true;
+        }
+      });
+
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value;
+        const remember = document.getElementById("remember-me").checked;
+
+        if (remember) {
+          localStorage.setItem("rememberedEmail", email);
+        } else {
+          localStorage.removeItem("rememberedEmail");
+        }
+
+        window.location.href = "index2.html";
+      });
+
+      document.getElementById("signup-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.location.href = "index2.html";
+      });
+    </script>
+  </body>
+</html>
